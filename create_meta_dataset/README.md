@@ -4,7 +4,7 @@ Meta-feature and meta-label construction for Zhu & Ler,
 *LLM-Driven Performance-Space Augmentation for Meta-learning-Based
 Algorithm Selection* (KDD '26 Undergraduate Consortium submission).
 
-This folder implements paper §3.3 (`sec:meta_dataset_generation`): the
+This folder implements Section 3.3 of the paper (Meta-Dataset Generation): the
 12 problexity regression complexity measures, the per-algorithm pooled
 out-of-fold R² (continuous meta-label), and the Friedman + Nemenyi
 critical-distance binary multi-label.
@@ -36,7 +36,7 @@ create_meta_dataset/
 ├── dataset_names.txt                  # smoke-test stub (2 datasets)
 ├── data/                              # 42 UCI regression CSVs (last column = y)
 ├── meta_labels/                       # core module
-│   ├── cv.py                          # totally-stratified CV splitter (paper §3.3)
+│   ├── cv.py                          # totally-stratified CV splitter (Section 3.3 of the paper)
 │   ├── dataset_io.py                  # CSV / NPZ loaders
 │   ├── eval.py                        # scaled estimator + R² on splits
 │   ├── experiment.py                  # tune-then-evaluate driver per dataset
@@ -52,7 +52,7 @@ create_meta_dataset/
 
 ## Environment
 
-- Python ≥ 3.11 (inferred from the numpy 2.4 pin in `requirements.txt`).
+- Python ≥ 3.11.
 - **Hardware:** the provided experiments ran on a machine with 32 GiB RAM
   and 8 vCPUs, CPU only. No GPU required. Wall-clock is dominated by the
   Optuna TPE search and the 10 × 10 outer-fold TSCV per algorithm per
@@ -140,7 +140,7 @@ space may yield fewer than `w = 10` witnesses.
 ## Configuration
 
 `scripts/combine_meta_pipeline.py` CLI knobs. Defaults match the protocol
-in paper §3.3.
+in Section 3.3 of the paper.
 
 | Flag | Default | Effect |
 | --- | --- | --- |
@@ -150,8 +150,8 @@ in paper §3.3.
 | `--out-dir` | `results_meta` | Where outputs and `logs/` land. |
 | `--npz` | off | If set, loads `.npz` files (`X`, `y` keys) instead of CSV. |
 | `--continue-on-error` | off | Log per-dataset failures to `logs/*.errors.csv` instead of raising. |
-| `--algos` | `knn lr lasso ridge elasticnet` | Candidate base learners (paper §3.3). Friedman-based multi-labelling requires ≥ 3. |
-| `--outer-k`, `--outer-repeats` | 10, 10 | Outer TSCV protocol used for evaluation (paper §3.3). |
+| `--algos` | `knn lr lasso ridge elasticnet` | Candidate base learners (Section 3.3 of the paper). Friedman-based multi-labelling requires ≥ 3. |
+| `--outer-k`, `--outer-repeats` | 10, 10 | Outer TSCV protocol used for evaluation (Section 3.3 of the paper). |
 | `--inner-k`, `--inner-repeats` | 10, 1 | Inner TSCV protocol used by Optuna tuning. |
 | `--n-trials` | 100 | Optuna TPE trials per tunable algorithm. |
 | `--timeout` | 600 | Optuna study timeout in seconds per tunable algorithm. |

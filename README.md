@@ -3,10 +3,10 @@
 Reproduction code for Zhu & Ler, *LLM-Driven Performance-Space Augmentation
 for Meta-learning-Based Algorithm Selection* (KDD '26 Undergraduate
 Consortium submission). This repository reproduces the figures and tables
-in paper §5 (Analysis of Results), specifically the ablation table
-(`tab:ablation`), the H1 / H2 paired *t*-tests, and the learning curves
-(`fig:learning_curves`). The shared-fold protocol is described in
-paper §4 (Experimental Setup).
+in Section 5 of the paper (Analysis of Results), specifically the
+ablation table (Table 1), the H1 / H2 paired *t*-tests, and the learning
+curves (Figure 3). The shared-fold protocol is described in Section 4
+(Experimental Setup).
 
 ## Pipeline position
 
@@ -64,7 +64,7 @@ Generated CSVs and PDFs from the reproduction commands land in
   and 8 vCPUs, CPU only. All learners are CPU-only scikit-learn pipelines
   (SVR with `TransformedTargetRegressor` for the regression formulation,
   `MultiOutputClassifier(GaussianNB())` for the multi-label formulation,
-  see paper §4). No GPU required.
+  see Section 4 of the paper). No GPU required.
 
 ```bash
 python3 -m venv .venv
@@ -80,7 +80,7 @@ All four CSVs in `results_meta/` share the 23-column schema consumed by
 `dataset, C1–C4, L1–L3, S1–S4, T2, meta_{knn,lr,lasso,ridge,elasticnet}, r2_{knn,lr,lasso,ridge,elasticnet}`
 
 - `C1`–`C4`, `L1`–`L3`, `S1`–`S4`, `T2` are the 12 problexity regression
-  complexity measures (paper §3.3, `sec:meta_dataset_generation`).
+  complexity measures (Section 3.3 of the paper).
 - `r2_*` are the continuous regression targets, the pooled
   out-of-fold R² of each candidate base learner on the underlying dataset.
 - `meta_*` are the binary multi-label targets, one bit per candidate
@@ -103,7 +103,7 @@ The real meta-dataset, one row per UCI regression dataset.
 
 The synthetic set is only appended to the training fold during evaluation.
 Test folds remain real-only, so out-of-fold scores are always measured on
-real datasets (paper §4).
+real datasets (Section 4 of the paper).
 
 To rebuild any of these CSVs from scratch, see
 [`create_meta_dataset/README.md`](create_meta_dataset/README.md).
@@ -140,8 +140,8 @@ python3 scripts/run_eval.py \
 ```
 
 Each call writes one CSV with columns `method, metric, train_size, seed,
-score`. The fixed-budget ablation table (`tab:ablation`, paper §5) reads
-the rows where `train_size == 400`.
+score`. The fixed-budget ablation table (Table 1 in Section 5 of the
+paper) reads the rows where `train_size == 400`.
 
 ### Step 2 — Paired *t*-tests
 
@@ -203,7 +203,7 @@ short version is:
 ## Configuration
 
 `scripts/run_eval.py` CLI knobs. Defaults match the values reported in the
-paper (paper §4).
+paper (Section 4 of the paper).
 
 | Flag | Default | Meaning |
 | --- | --- | --- |
@@ -215,7 +215,7 @@ paper (paper §4).
 | `--seed`, `--n-seeds`, `--seed-step` | 11, 10, 1 | Default seed sweep is {11, …, 20}. |
 | `--seeds` | unset | Comma-separated explicit seeds. Overrides the sweep flags. |
 | `--n-splits`, `--n-repeats` | 10, 10 | Repeated K-fold protocol. |
-| `--alpha` | 10.0 | Softmax temperature for margin sampling (paper §4). |
+| `--alpha` | 10.0 | Softmax temperature for margin sampling (Section 4 of the paper). |
 
 For a smoke test that only computes R² on two seeds, pass
 `--metrics r2 --n-seeds 2`.
@@ -225,7 +225,7 @@ For a smoke test that only computes R² on two seeds, pass
 `run_eval.py` emits four metric names. Three appear in the paper:
 
 - `r2` (regression formulation). Pooled out-of-fold R², averaged across
-  the five `r2_*` targets per repeat then across repeats (paper §4.1).
+  the five `r2_*` targets per repeat then across repeats (Section 4.1 of the paper).
 - `hamming` (multi-label, primary). Mean per-label error.
 - `subset_acc` (multi-label). Fraction of datasets where all five binary
   labels match.
